@@ -39,3 +39,5 @@ body:has(#home) .people.section{padding-bottom:32px}@media(max-width:650px){body
 
 /* Keep artwork inside its fixed card area, including portrait and tiny logos. */
 .affiliation-art{display:flex;align-items:center;justify-content:center;height:118px;overflow:hidden}.affiliation-art img{display:block;width:auto;height:auto;max-width:100%;max-height:94px;object-fit:contain;flex:0 1 auto}
+
+.management-aside{min-width:0}.management-aside p{margin:16px 0 0}.management-aside .text-link{overflow-wrap:anywhere}
