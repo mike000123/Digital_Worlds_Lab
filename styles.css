@@ -34,3 +34,8 @@ body:has(#home) .people.section{padding-bottom:32px}@media(max-width:650px){body
 #research .section-heading{display:block;margin-bottom:0}#research .section-heading>p{max-width:900px;margin:0 0 16px;line-height:1.7}#research .research-intro{max-width:900px;margin-bottom:30px}#research .research-intro p{margin:0 0 16px;line-height:1.7}#research .research-intro p:last-child{margin-bottom:0}
 
 .research-interests{margin:24px 0}.research-interests h3{margin:0 0 8px;color:var(--navy);font-size:1rem}.research-interests p{margin:0;line-height:1.75;color:var(--muted)}
+
+.affiliations{margin:28px 0}.affiliations h3{margin:0 0 15px;font-size:1.04rem;color:var(--navy)}.affiliations-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.affiliation-card{border:1px solid var(--line);background:#fff;min-width:0}.affiliation-art{height:94px;padding:12px;display:grid;place-items:center;background:#f2f7fa}.affiliation-art-dark{background:#123b62}.affiliation-art img{width:100%;height:100%;object-fit:contain}.affiliation-card p{font-size:.77rem;line-height:1.45;margin:0;padding:10px 12px;color:var(--muted)}.affiliation-card strong{color:var(--ink)}@media(max-width:850px){.affiliations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:390px){.affiliations-grid{grid-template-columns:1fr}}
+
+/* Keep artwork inside its fixed card area, including portrait and tiny logos. */
+.affiliation-art{display:flex;align-items:center;justify-content:center;height:118px;overflow:hidden}.affiliation-art img{display:block;width:auto;height:auto;max-width:100%;max-height:94px;object-fit:contain;flex:0 1 auto}
