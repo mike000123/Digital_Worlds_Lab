@@ -41,3 +41,22 @@ body:has(#home) .people.section{padding-bottom:32px}@media(max-width:650px){body
 .affiliation-art{display:flex;align-items:center;justify-content:center;height:118px;overflow:hidden}.affiliation-art img{display:block;width:auto;height:auto;max-width:100%;max-height:94px;object-fit:contain;flex:0 1 auto}
 
 .management-aside{min-width:0}.management-aside p{margin:16px 0 0}.management-aside .text-link{overflow-wrap:anywhere}
+
+/* Building-inspired green identity for navigation, headers and footers. */
+:root{--building-green:#365858;--building-dark:#294a49;--building-light:#e4eeea}
+.header{background:var(--building-green);box-shadow:0 2px 14px #253c3a26}.brand-symbol{display:block;width:40px;height:40px;flex:none;color:#edf6ed}.brand-symbol svg{display:block;width:100%;height:100%}.brand small{color:#e2eee8}.header nav a:hover,.header nav a:focus-visible,.dropdown-toggle:hover,.dropdown-toggle:focus-visible,.dropdown-toggle[aria-expanded="true"]{border-bottom-color:#d6e8d2}.dropdown{border-top-color:#6e9a80}.header nav .dropdown a{color:#294a49}.header nav .dropdown a:hover,.header nav .dropdown a:focus-visible{background:#e4eeea}.page-hero{background:linear-gradient(110deg,#365858,#749a83)}.page-hero .eyebrow,.hero .eyebrow{color:#e2eee4}.page-hero .accent,.hero .accent{background:#d6e8d2}.hero{background:#365858}.contact{background:#42695e}.contact-grid>div:first-child>p:not(.eyebrow),.contact-details{color:#eff7ef}.contact .eyebrow{color:#d8ead8}.contact-details{border-color:#b6d2bd}.contact-university{gap:0}.contact-university img{width:165px}.social-placeholder{border-color:#c3dfc5}.button.light{color:#294a49}.button.light:hover{background:#e1eee3}footer{background:#294a49;color:#e2eee6}.footer-university{gap:0}.footer-inner a{color:#e2eee6}
+@media(max-width:1100px){.header nav{background:#365858}.dropdown{background:#42695e}.header nav .dropdown a{color:#fff}.header nav .dropdown a:hover,.header nav .dropdown a:focus-visible{background:#527b6b}.projects-toggle{border-color:#b6d2bd}}
+@media(max-width:650px){.contact-university img{width:145px}}
+
+/* A compact, aligned contact block on the home page. */
+.contact-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(36px,6vw,80px);align-items:center}.contact-details{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:4px 0 4px 32px}.contact-details .contact-lab{order:0;margin:0;font-size:1.05rem}.contact-details .contact-university{order:1;margin:0;line-height:0}.contact-details>a{order:2;overflow-wrap:anywhere}.contact-details .social-links{order:3;justify-content:flex-start;margin:4px 0 0}.contact-grid>div:first-child>p:not(.eyebrow){margin:16px 0 22px}@media(max-width:650px){.contact-grid{grid-template-columns:1fr;gap:28px}.contact-details{border:0;border-top:1px solid #b6d2bd;padding:22px 0 0;gap:12px}}
+
+/* Lighter page banners distinguish content headings from the navigation. */
+.page-hero{background:linear-gradient(110deg,#b7cfbd,#e2eee3);color:#193d34}.page-hero .eyebrow{color:#365e4e}.page-hero .accent{background:#668f72}.hero{background-color:#55796b}
+
+/* A more compact homepage hero with less space above the title. */
+.hero{min-height:0}.hero-content{padding:42px 0 52px}@media(max-width:650px){.hero{min-height:0}.hero-content{padding:36px 0 44px}}
+.cms-loading main{visibility:hidden}
+
+/* Monochrome presentation for team portraits; source photographs stay intact. */
+.people-grid .person-tile img,.student-profile img,.management-photo{filter:grayscale(100%)}
