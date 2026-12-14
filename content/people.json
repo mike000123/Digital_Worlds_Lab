@@ -1,0 +1,84 @@
+{
+  "management": [
+    {
+      "name": "Ariana Polyviou",
+      "id": "ariana",
+      "role": "Lecturer in Information Systems, Digital Innovation and Entrepreneurship",
+      "photo": "profile_pics/Ariana.png",
+      "email": "ariana.polyviou@cut.ac.cy",
+      "profile_url": "https://www.cut.ac.cy/faculties/tohe/program-in-management/staff/ariana.polyviou/",
+      "interests": "Digital Innovation and Entrepreneurship · Digital Business Strategy · Digital Transformation · Technology Adoption · Technology Policy · Human-centred AI · Metaverse · Cloud Computing · Blockchain",
+      "affiliations": [
+        {
+          "name": "European Journal of Information Systems",
+          "role": "Associate Editor",
+          "logo": "assets/affiliation-ejis.png",
+          "dark_background": false
+        },
+        {
+          "name": "Behaviour & Information Technology",
+          "role": "Associate Editor",
+          "logo": "assets/affiliation-bit.png",
+          "dark_background": false
+        },
+        {
+          "name": "Global Entrepreneurship Monitor",
+          "role": "Cyprus national committee member",
+          "logo": "assets/affiliation-gem.png",
+          "dark_background": true
+        },
+        {
+          "name": "Centre for Entrepreneurship",
+          "role": "Mentorship and entrepreneurship activities",
+          "logo": "assets/affiliation-5.png",
+          "dark_background": false
+        }
+      ],
+      "show_on_home": false
+    }
+  ],
+  "phd_students": [
+    {
+      "name": "Ioannis Perachoritis",
+      "id": "ioannis",
+      "role": "PhD Student",
+      "photo": "profile_pics/Ioannis-enhanced.png",
+      "bio": "Biography to be added.",
+      "email": "",
+      "profile_url": "",
+      "show_on_home": true
+    },
+    {
+      "name": "Milena Di Nenno",
+      "id": "milena",
+      "role": "PhD Student",
+      "photo": "profile_pics/Milena.png",
+      "bio": "Biography to be added.",
+      "email": "",
+      "profile_url": "",
+      "show_on_home": true
+    },
+    {
+      "name": "Minas Naltsidis",
+      "id": "minas",
+      "role": "PhD Student",
+      "photo": "profile_pics/Minas.jpg",
+      "bio": "Biography to be added.",
+      "email": "",
+      "profile_url": "",
+      "show_on_home": true
+    },
+    {
+      "name": "Zafeiria Karlou",
+      "id": "zafeiria",
+      "role": "PhD Student",
+      "photo": "profile_pics/Zafeiria.jpeg",
+      "bio": "Biography to be added.",
+      "email": "",
+      "profile_url": "",
+      "show_on_home": true
+    }
+  ],
+  "staff": [],
+  "visiting_scholars": []
+}

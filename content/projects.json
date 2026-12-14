@@ -1,0 +1,28 @@
+{
+  "projects": [
+    {
+      "name": "AGORA",
+      "id": "agora",
+      "category": "running-projects",
+      "label": "Horizon Europe · MSCA",
+      "subtitle": "Shaping the Metaverse for Business and Social Value",
+      "details": "AGORA is a Marie Skłodowska-Curie Doctoral Network funded through Horizon Europe. It brings together academic and industry partners to train 17 doctoral researchers and develop knowledge about the business and social value of the metaverse.\n\nThe network combines research, doctoral training and collaboration across academic and industrial settings. Our contribution includes doctoral research on responsible business models, metaverse adoption in SMEs, and data management in immersive environments.\n\nAriana Polyviou serves as Vice-Coordinator of the network.\n\nGrant agreement: 101119937",
+      "link_url": "https://cordis.europa.eu/project/id/101119937",
+      "link_label": "View project on CORDIS",
+      "logo": "assets/agora-logo-transparent.png",
+      "card_colour": "blue"
+    },
+    {
+      "name": "RIGMETA",
+      "id": "rigmeta",
+      "category": "past-projects",
+      "label": "CUT · Starting Grant",
+      "subtitle": "Responsible Innovation and Governance for Metaverse Platforms",
+      "details": "RIGMETA focuses on responsible innovation and governance in metaverse platforms. It connects with our wider research on how digital platforms are developed and managed, and how responsibility is addressed within emerging digital environments.",
+      "link_url": "index.html#connect",
+      "link_label": "Enquire about this project",
+      "logo": "",
+      "card_colour": "purple"
+    }
+  ]
+}

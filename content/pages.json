@@ -1,0 +1,37 @@
+{
+  "phd_students": {
+    "intro": "Doctoral research is an important part of the lab’s exploration of digital technologies, business and society."
+  },
+  "staff_researchers": {
+    "intro": "Our researchers explore the relationships between technologies, people and organisations.",
+    "text": ""
+  },
+  "visiting_scholars": {
+    "intro": "Informational Systems Lab welcomes opportunities to connect and collaborate with researchers.",
+    "text": ""
+  },
+  "consultancies": {
+    "intro": "We welcome enquiries from businesses, researchers and public organisations interested in our research areas and opportunities for collaboration.",
+    "text": ""
+  },
+  "internships": {
+    "intro": "Information about internship opportunities will be shared here when available.",
+    "text": ""
+  },
+  "post_doctoral_research": {
+    "intro": "We welcome enquiries from researchers interested in our work on digital innovation, entrepreneurship, responsibility and society.",
+    "text": ""
+  },
+  "lab_equipment": {
+    "intro": "Information about the lab’s equipment will be added when available.",
+    "text": ""
+  },
+  "lab_facilities": {
+    "intro": "Information about the lab’s facilities will be added when available.",
+    "text": ""
+  },
+  "applications_platforms": {
+    "intro": "Information about applications and platforms associated with the lab will be added when available.",
+    "text": ""
+  }
+}

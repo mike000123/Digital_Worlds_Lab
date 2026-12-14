@@ -1,0 +1,105 @@
+{
+  "academic_articles": [
+    {
+      "citation": "Polyviou, A. (2025). Digital responsibility in metaverse platforms: A policy perspective. Information Systems Frontiers. In press.",
+      "link_url": "",
+      "link_label": ""
+    },
+    {
+      "citation": "Papagiannidis, S., Lacka, E., Polyviou, A., Truong, Y., Marder, B., Colliander, J., Pappas, I., Kietzmann, J., & Gozgor, G. (2025). Metaverse beyond the hype: Empirically assessing the future impact of metaverses. In press.",
+      "link_url": "",
+      "link_label": ""
+    },
+    {
+      "citation": "Polyviou, A., Pouloudi, N., Pramatari, K., & Leiser, S. (2024). A DNA helix analogy for interdependent mixed-methods research: Enabling cross-fertilizations and interim meta-inferences. Journal of the Association for Information Systems, 25(6), 1585–1627. JAIS Best Paper Honorable Mention Award 2024.",
+      "link_url": "",
+      "link_label": ""
+    },
+    {
+      "citation": "Polyviou, A., Venters, W., & Pouloudi, N. (2024). Distant but close: Locational, relational and temporal proximity in cloud computing adoption. Journal of Information Technology, 39(1), 71–93.",
+      "link_url": "",
+      "link_label": ""
+    },
+    {
+      "citation": "Polyviou, A., Pouloudi, N., & Venters, W. (2024). Cloud computing adoption decision-making process: A sensemaking analysis. Information Technology & People, 26(6), 2153–2182.",
+      "link_url": "",
+      "link_label": ""
+    },
+    {
+      "citation": "Dwivedi, Y. K., Jeyaraj, A., Hughes, L., Polyviou, A., Walton, P., & others. (2024). “Real impact”: Challenges and opportunities in bridging the gap between research and practice – Making a difference in industry, policy, and society. International Journal of Information Management, 78, 102750.",
+      "link_url": "",
+      "link_label": ""
+    },
+    {
+      "citation": "Polyviou, A., & Zamani, E. (2023). Are we nearly there yet? A desires and realities framework for Europe’s AI strategy. Information Systems Frontiers, 25(1), 143–159.",
+      "link_url": "",
+      "link_label": ""
+    },
+    {
+      "citation": "Polyviou, A., & Pappas, I. O. (2022). Chasing metaverses: Reflecting on existing literature to understand the business value of metaverses. Information Systems Frontiers, 25(6), 1–22.",
+      "link_url": "",
+      "link_label": ""
+    }
+  ],
+  "book_chapters": [
+    {
+      "citation": "Siddiqui, A., Polyviou, A., & Valogianni, K. (2025). Aligning stakeholder values in data governance: A value-sensitive analysis of the EU Data Act. In G. Prastacos, I. Ntzoufras, D. Karlis, X. Mamakou, & V. Chasiotis (Eds.), Leading & managing in the digital era: Shaping the future with AI and data analytics – Proceedings of extended abstracts (pp. 27–30). Athens University of Economics and Business; Stevens Institute of Technology; Bodossaki Foundation.",
+      "link_url": "",
+      "link_label": ""
+    }
+  ],
+  "reports": [
+    {
+      "citation": "Polyviou, A., Savvidis, C., & Soteriou, A. (2025). Entrepreneurship in Cyprus: National report 2023/2024. Center for Entrepreneurship, University of Cyprus; Ministry of Energy, Commerce and Industry.",
+      "link_url": "",
+      "link_label": ""
+    },
+    {
+      "citation": "Polyviou, A., Savvidis, C., & Markopoulos, P. (2024). Entrepreneurship in Cyprus: National report 2022/2023. Center for Entrepreneurship, University of Cyprus; Ministry of Energy, Commerce and Industry.",
+      "link_url": "",
+      "link_label": ""
+    }
+  ],
+  "conference_papers": [
+    {
+      "citation": "Di Nenno, M., Polyviou, A., Zamani, E. D., & Soldatos, J. (2025). Business practices for a responsible and sustainable metaverse ecosystem: A systematic literature review. Proceedings of the 22nd Conference of the Italian Chapter of AIS (ItAIS’25), Castellanza, Italy.",
+      "link_url": "",
+      "link_label": ""
+    },
+    {
+      "citation": "Perachoritis, I., Polyviou, A., Spanaki, K., & Soldatos, J. (2025). Data management challenges in the metaverse. Proceedings of the 2025 Mediterranean Conference on Information Systems (MCIS’25), Nantes, France.",
+      "link_url": "https://aisel.aisnet.org/mcis2025/43/",
+      "link_label": "View publication"
+    },
+    {
+      "citation": "Polyviou, A. (2022). A sensemaking approach to Europe’s data strategy. Proceedings of the 2022 Mediterranean Conference on Information Systems (MCIS’22), Catanzaro, Italy.",
+      "link_url": "",
+      "link_label": ""
+    },
+    {
+      "citation": "Polyviou, A., & Zamani, E. (2022). Towards Europe’s AI strategy: Desires & realities. Proceedings of the 2022 European Conference on Information Systems (ECIS’22), Timișoara, Romania.",
+      "link_url": "",
+      "link_label": ""
+    },
+    {
+      "citation": "Di Nenno, M., & Naltsidis, M. (2025). In the mind of metaverse creators: What drives their contribution on metaverse platforms? *MCIS 2025 Proceedings*, 36.",
+      "link_url": "https://aisel.aisnet.org/mcis2025/36/",
+      "link_label": "View publication"
+    },
+    {
+      "citation": "Di Nenno, M., Polyviou, A., & Zamani, E. (2026). Complementor influence on platform business models: The case of Roblox metaverse ecosystem. *ECIS 2026 Proceedings*, 11.",
+      "link_url": "https://aisel.aisnet.org/ecis2026/platforms/platforms/11/",
+      "link_label": "View publication"
+    },
+    {
+      "citation": "Di Nenno, M., Polyviou, A., & Zamani, E. (2025). Mapping the metaverse: A concept-centric review to identify metaverse stakeholders. *ICIS 2025 TREOS*, 145.",
+      "link_url": "https://aisel.aisnet.org/treos_icis2025/145/",
+      "link_label": "View publication"
+    },
+    {
+      "citation": "Di Nenno, M., & Naltsidis, M. (2026). Addressing the “cold start” problem in the metaverse: A virtual experiment on intellectual property rights versus platform user base. *19th Annual Conference of the EuroMed Academy*, conference book of proceedings.",
+      "link_url": "https://euromedacademy.org/wp-content/uploads/2026/09/4235_ExOrdo-euromed2026-Version-10.pdf#page=5",
+      "link_label": "View proceedings"
+    }
+  ]
+}

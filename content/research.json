@@ -1,0 +1,69 @@
+{
+  "areas": [
+    {
+      "icon": "✧",
+      "title": "Digital Innovation & Business Models",
+      "question": "How do digital technologies change the ways organisations create, deliver and capture value?",
+      "description": "We examine the development of new products, services and business models, including opportunities for co-creation between businesses and consumers. We are particularly interested in how innovation unfolds within digital platforms and immersive environments, where the decisions of one organisation can influence the opportunities available to others.",
+      "topics": [
+        "Business model innovation",
+        "Product development",
+        "Co-creation",
+        "Immersive technologies",
+        "Platform ecosystems"
+      ]
+    },
+    {
+      "icon": "◎",
+      "title": "Technology Adoption & Organisational Transformation",
+      "question": "How do organisations make decisions about emerging technologies, and how do those decisions evolve?",
+      "description": "We investigate how organisations interpret technological opportunities, manage uncertainty and move from experimentation to implementation. Our research considers the role of stakeholder relationships, organisational capabilities and resource constraints, including the particular challenges faced by SMEs.",
+      "topics": [
+        "Technology adoption",
+        "Digital transformation",
+        "Sensemaking",
+        "Digital strategy",
+        "SME innovation"
+      ]
+    },
+    {
+      "icon": "⌘",
+      "title": "Digital Entrepreneurship & Innovation Ecosystems",
+      "question": "How do entrepreneurs identify and develop opportunities in an increasingly digital economy?",
+      "description": "We study how digital technologies support new ventures and reshape entrepreneurial activity. Our interests include the development of entrepreneurial opportunities, relationships within innovation ecosystems, and the conditions that support entrepreneurship and the commercialisation of research.",
+      "topics": [
+        "Digital entrepreneurship",
+        "New venture development",
+        "Entrepreneurial ecosystems",
+        "Research commercialisation",
+        "Entrepreneurship policy"
+      ]
+    },
+    {
+      "icon": "◇",
+      "title": "Digital Responsibility, Governance & Policy",
+      "question": "How are responsibilities negotiated and put into practice across digital ecosystems?",
+      "description": "We examine the relationships between platform owners, businesses, users and policymakers, focusing on how their interests and values shape digital technologies. Our research addresses platform governance, responsible business practices, data governance and the societal implications of emerging technologies.",
+      "topics": [
+        "Digital responsibility",
+        "Platform governance",
+        "Technology policy",
+        "Stakeholder values",
+        "Data governance"
+      ]
+    },
+    {
+      "icon": "✳",
+      "title": "Human–AI Interaction & Decision-Making",
+      "question": "How do people interpret, evaluate and act on AI-generated information?",
+      "description": "We investigate how AI systems influence decisions, work and creative activities. Our interests include how people respond to AI recommendations, how organisations incorporate AI into their practices, and how human judgement and responsibility are maintained as these technologies become more widely used.",
+      "topics": [
+        "Human–AI collaboration",
+        "AI-supported decisions",
+        "Business analytics",
+        "Generative AI",
+        "Responsible AI"
+      ]
+    }
+  ]
+}
