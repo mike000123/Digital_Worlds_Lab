@@ -155,8 +155,11 @@ input:focus,textarea:focus,select:focus{outline:2px solid #8fb5a2;border-color:v
     return gh('/repos/' + S.repo).then(function (r) {
       if (r.permissions && !r.permissions.push) throw new Error('This token cannot write to ' + S.repo + '. Give it “Contents: Read and write”.');
       S.branch = r.default_branch;
-      return getFile('.pages.yml').catch(function (e) {
-        if (e.status === 404) { var x = new Error('Connected to ' + S.repo + ', but the file .pages.yml is missing from the repository. Upload .pages.yml (and the content folder) to the repository root.'); x.status = 'nofile'; throw x; }
+      return getFile('admin/config.yml').catch(function (e) {
+        if (e.status === 404) return getFile('.pages.yml');
+        throw e;
+      }).catch(function (e) {
+        if (e.status === 404) { var x = new Error('Connected to ' + S.repo + ', but admin/config.yml is missing from the repository. Upload the admin folder (with config.yml) and the content folder.'); x.status = 'nofile'; throw x; }
         throw e;
       });
     }).then(function (f) {

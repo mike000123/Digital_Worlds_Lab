@@ -1,0 +1,591 @@
+# Settings for the /admin page: which sections and fields it shows, and where uploaded images go.
+# Each entry under 'content' is one section; the site reads these files from content/.
+
+media:
+- name: photos
+  label: Photos
+  input: profile_pics
+  output: profile_pics
+  categories:
+  - image
+- name: logos
+  label: Logos & images
+  input: assets
+  output: assets
+  categories:
+  - image
+content:
+- name: home
+  label: Home page
+  type: file
+  path: content/home.json
+  fields:
+  - name: hero_eyebrow
+    label: Top banner – small line above the title
+    type: string
+  - name: hero_title
+    label: Top banner – title
+    type: text
+    description: A new line in the box is a line break on the page.
+  - name: hero_subtitle
+    label: Top banner – subtitle
+    type: string
+  - name: hero_copy
+    label: Top banner – sentence
+    type: text
+  - name: hero_button
+    label: Top banner – button text
+    type: string
+  - name: about_lead
+    label: About the lab – first paragraph (large)
+    type: text
+  - name: about_text
+    label: About the lab – second paragraph
+    type: text
+  - name: research_heading_text
+    label: Our research – text beside the heading
+    type: text
+  - name: research_intro_1
+    label: Our research – intro paragraph 1
+    type: text
+  - name: research_intro_2
+    label: Our research – intro paragraph 2
+    type: text
+  - name: people_intro
+    label: Meet our people – text beside the heading
+    type: text
+  - name: publications_lead
+    label: Publications box – bold line
+    type: string
+  - name: publications_text
+    label: Publications box – text
+    type: text
+  - name: services_lead
+    label: Services box – bold line
+    type: string
+  - name: services_text
+    label: Services box – text
+    type: text
+  - name: opportunities_lead
+    label: Opportunities box – bold line
+    type: string
+  - name: opportunities_text
+    label: Opportunities box – text
+    type: text
+  - name: news_lead
+    label: News box – bold line
+    type: string
+  - name: news_text
+    label: News box – text
+    type: text
+- name: research
+  label: Research areas
+  type: file
+  path: content/research.json
+  fields:
+  - name: areas
+    label: Research areas (home page)
+    description: Drag to change the order.
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{index}. {title}'
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: icon
+      label: Symbol
+      type: string
+      description: A single symbol shown above the title, e.g. ✧ ◎ ⌘ ◇ ✳
+    - name: question
+      label: Research question
+      type: text
+    - name: description
+      label: Description
+      type: text
+    - name: topics
+      label: Topics
+      type: string
+      list: true
+- name: people
+  label: People
+  type: file
+  path: content/people.json
+  fields:
+  - name: management
+    label: Management
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+    - name: name
+      label: Full name
+      type: string
+      required: true
+    - name: role
+      label: Position
+      type: string
+    - name: photo
+      label: Photo
+      type: image
+    - name: email
+      label: Email
+      type: string
+    - name: profile_url
+      label: University profile link
+      type: string
+    - name: bio
+      label: Short biography (optional)
+      type: text
+      description: Leave an empty line between paragraphs.
+    - name: interests
+      label: Research interests
+      type: text
+      description: Separate topics with ·
+    - name: affiliations
+      label: Affiliations & professional activities
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name}'
+      fields:
+      - name: name
+        label: Organisation / journal
+        type: string
+      - name: role
+        label: Role
+        type: string
+      - name: logo
+        label: Logo
+        type: image
+        options:
+          media: logos
+      - name: dark_background
+        label: Dark background behind the logo
+        type: boolean
+    - name: id
+      label: Page anchor (optional)
+      type: string
+      description: Short name used in links, e.g. ariana
+    - name: show_on_home
+      label: Show in the home page carousel
+      type: boolean
+  - name: phd_students
+    label: PhD students
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+    - name: name
+      label: Full name
+      type: string
+      required: true
+    - name: role
+      label: Role
+      type: string
+    - name: photo
+      label: Photo
+      type: image
+      description: Portrait photo; it is cropped from the top.
+    - name: bio
+      label: Biography
+      type: text
+      description: Leave an empty line between paragraphs. Web addresses become links.
+    - name: email
+      label: Email (optional)
+      type: string
+    - name: profile_url
+      label: Profile link (optional)
+      type: string
+    - name: id
+      label: Page anchor (optional)
+      type: string
+      description: Short name used in links, e.g. milena. Leave empty to use the first name.
+    - name: show_on_home
+      label: Show in the home page carousel
+      type: boolean
+      default: true
+  - name: staff
+    label: Staff / researchers
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+    - name: name
+      label: Full name
+      type: string
+      required: true
+    - name: role
+      label: Role
+      type: string
+    - name: photo
+      label: Photo
+      type: image
+      description: Portrait photo; it is cropped from the top.
+    - name: bio
+      label: Biography
+      type: text
+      description: Leave an empty line between paragraphs. Web addresses become links.
+    - name: email
+      label: Email (optional)
+      type: string
+    - name: profile_url
+      label: Profile link (optional)
+      type: string
+    - name: id
+      label: Page anchor (optional)
+      type: string
+      description: Short name used in links, e.g. milena. Leave empty to use the first name.
+    - name: show_on_home
+      label: Show in the home page carousel
+      type: boolean
+      default: true
+  - name: visiting_scholars
+    label: Visiting scholars
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+    - name: name
+      label: Full name
+      type: string
+      required: true
+    - name: role
+      label: Role
+      type: string
+    - name: photo
+      label: Photo
+      type: image
+      description: Portrait photo; it is cropped from the top.
+    - name: bio
+      label: Biography
+      type: text
+      description: Leave an empty line between paragraphs. Web addresses become links.
+    - name: email
+      label: Email (optional)
+      type: string
+    - name: profile_url
+      label: Profile link (optional)
+      type: string
+    - name: id
+      label: Page anchor (optional)
+      type: string
+      description: Short name used in links, e.g. milena. Leave empty to use the first name.
+    - name: show_on_home
+      label: Show in the home page carousel
+      type: boolean
+      default: true
+- name: projects
+  label: Projects
+  type: file
+  path: content/projects.json
+  fields:
+  - name: projects
+    label: Projects
+    description: Drag to change the order.
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+    - name: name
+      label: Acronym / name
+      type: string
+      required: true
+    - name: subtitle
+      label: Full title
+      type: string
+    - name: category
+      label: Category
+      type: select
+      options:
+        values:
+        - value: running-projects
+          label: Running project
+        - value: past-projects
+          label: Past project
+        - value: networking-projects
+          label: Networking project
+    - name: label
+      label: Small label above the name
+      type: string
+      description: e.g. Horizon Europe · MSCA
+    - name: details
+      label: Project details
+      type: text
+      description: Shown when 'Project details' is opened. Leave an empty line between paragraphs.
+    - name: link_url
+      label: Link (optional)
+      type: string
+    - name: link_label
+      label: Link text
+      type: string
+      description: e.g. View project on CORDIS
+    - name: logo
+      label: Logo (optional)
+      type: image
+      options:
+        media: logos
+    - name: card_colour
+      label: Colour of the card's side panel
+      type: select
+      options:
+        values:
+        - value: blue
+          label: Blue
+        - value: purple
+          label: Purple
+    - name: id
+      label: Page anchor (optional)
+      type: string
+- name: publications
+  label: Publications
+  type: file
+  path: content/publications.json
+  fields:
+  - name: academic_articles
+    label: Academic articles
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{citation}'
+    fields:
+    - name: citation
+      label: Reference
+      type: text
+      description: Write *text* for italics.
+    - name: link_url
+      label: Link (optional)
+      type: string
+    - name: link_label
+      label: Link text
+      type: string
+      description: 'Default: View publication'
+  - name: book_chapters
+    label: Book chapters
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{citation}'
+    fields:
+    - name: citation
+      label: Reference
+      type: text
+      description: Write *text* for italics.
+    - name: link_url
+      label: Link (optional)
+      type: string
+    - name: link_label
+      label: Link text
+      type: string
+      description: 'Default: View publication'
+  - name: reports
+    label: Reports
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{citation}'
+    fields:
+    - name: citation
+      label: Reference
+      type: text
+      description: Write *text* for italics.
+    - name: link_url
+      label: Link (optional)
+      type: string
+    - name: link_label
+      label: Link text
+      type: string
+      description: 'Default: View publication'
+  - name: conference_papers
+    label: Conference papers
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{citation}'
+    fields:
+    - name: citation
+      label: Reference
+      type: text
+      description: Write *text* for italics.
+    - name: link_url
+      label: Link (optional)
+      type: string
+    - name: link_label
+      label: Link text
+      type: string
+      description: 'Default: View publication'
+- name: news
+  label: News
+  type: file
+  path: content/news.json
+  fields:
+  - name: posts
+    label: Posts
+    description: Shown newest first. The filter buttons are created from the categories you use.
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{date} – {title}'
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: date
+      label: Date
+      type: date
+    - name: category
+      label: Category
+      type: string
+      default: Research and Development
+    - name: summary
+      label: Text
+      type: text
+    - name: link_url
+      label: Link (optional)
+      type: string
+    - name: link_label
+      label: Link text
+      type: string
+      description: 'Default: Read more'
+- name: pages
+  label: Other pages
+  type: file
+  path: content/pages.json
+  fields:
+  - name: phd_students
+    label: PhD Students page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+  - name: staff_researchers
+    label: Staff/Researchers page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+    - name: text
+      label: Main text
+      type: text
+      description: Leave an empty line between paragraphs. Web addresses become links.
+  - name: visiting_scholars
+    label: Visiting Scholars page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+    - name: text
+      label: Main text
+      type: text
+      description: Leave an empty line between paragraphs. Web addresses become links.
+  - name: consultancies
+    label: Consultancies page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+    - name: text
+      label: Main text
+      type: text
+      description: Leave an empty line between paragraphs. Web addresses become links.
+  - name: internships
+    label: Internships page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+    - name: text
+      label: Main text
+      type: text
+      description: Leave an empty line between paragraphs. Web addresses become links.
+  - name: post_doctoral_research
+    label: Post Doctoral-Research page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+    - name: text
+      label: Main text
+      type: text
+      description: Leave an empty line between paragraphs. Web addresses become links.
+  - name: lab_equipment
+    label: Lab Equipment page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+    - name: text
+      label: Main text
+      type: text
+      description: Leave an empty line between paragraphs. Web addresses become links.
+  - name: lab_facilities
+    label: Lab Facilities page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+    - name: text
+      label: Main text
+      type: text
+      description: Leave an empty line between paragraphs. Web addresses become links.
+  - name: applications_platforms
+    label: Applications/Platforms page
+    type: object
+    fields:
+    - name: intro
+      label: Introduction
+      type: text
+    - name: text
+      label: Main text
+      type: text
+      description: Leave an empty line between paragraphs. Web addresses become links.
+- name: site
+  label: Contact & social media
+  type: file
+  path: content/site.json
+  fields:
+  - name: email
+    label: Lab email
+    type: string
+    description: Used by every 'contact the lab' link.
+  - name: contact_title
+    label: Connect section – title
+    type: string
+  - name: contact_text
+    label: Connect section – text
+    type: text
+  - name: facebook_url
+    label: Facebook link
+    type: string
+    description: Leave empty until the page exists.
+  - name: youtube_url
+    label: YouTube link
+    type: string
