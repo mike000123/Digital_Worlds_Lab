@@ -26,7 +26,7 @@ content:
   - name: hero_title
     label: Top banner – title
     type: text
-    description: A new line in the box is a line break on the page.
+    description: Press Enter for a new line.
   - name: hero_subtitle
     label: Top banner – subtitle
     type: string
@@ -142,7 +142,7 @@ content:
     - name: bio
       label: Short biography (optional)
       type: text
-      description: Leave an empty line between paragraphs.
+      description: Use the toolbar for bold, colours, fonts and links.
     - name: interests
       label: Research interests
       type: text
@@ -198,7 +198,7 @@ content:
     - name: bio
       label: Biography
       type: text
-      description: Leave an empty line between paragraphs. Web addresses become links.
+      description: Use the toolbar for bold, colours, fonts and links.
     - name: email
       label: Email (optional)
       type: string
@@ -235,7 +235,7 @@ content:
     - name: bio
       label: Biography
       type: text
-      description: Leave an empty line between paragraphs. Web addresses become links.
+      description: Use the toolbar for bold, colours, fonts and links.
     - name: email
       label: Email (optional)
       type: string
@@ -272,7 +272,7 @@ content:
     - name: bio
       label: Biography
       type: text
-      description: Leave an empty line between paragraphs. Web addresses become links.
+      description: Use the toolbar for bold, colours, fonts and links.
     - name: email
       label: Email (optional)
       type: string
@@ -326,7 +326,7 @@ content:
     - name: details
       label: Project details
       type: text
-      description: Shown when 'Project details' is opened. Leave an empty line between paragraphs.
+      description: Shown when 'Project details' is opened.
     - name: link_url
       label: Link (optional)
       type: string
@@ -367,7 +367,7 @@ content:
     - name: citation
       label: Reference
       type: text
-      description: Write *text* for italics.
+      description: Use the toolbar for italics (e.g. journal names).
     - name: link_url
       label: Link (optional)
       type: string
@@ -386,7 +386,7 @@ content:
     - name: citation
       label: Reference
       type: text
-      description: Write *text* for italics.
+      description: Use the toolbar for italics (e.g. journal names).
     - name: link_url
       label: Link (optional)
       type: string
@@ -405,7 +405,7 @@ content:
     - name: citation
       label: Reference
       type: text
-      description: Write *text* for italics.
+      description: Use the toolbar for italics (e.g. journal names).
     - name: link_url
       label: Link (optional)
       type: string
@@ -424,7 +424,7 @@ content:
     - name: citation
       label: Reference
       type: text
-      description: Write *text* for italics.
+      description: Use the toolbar for italics (e.g. journal names).
     - name: link_url
       label: Link (optional)
       type: string
@@ -489,7 +489,7 @@ content:
     - name: text
       label: Main text
       type: text
-      description: Leave an empty line between paragraphs. Web addresses become links.
+      description: Use the toolbar for bold, colours, fonts and links.
   - name: visiting_scholars
     label: Visiting Scholars page
     type: object
@@ -500,7 +500,7 @@ content:
     - name: text
       label: Main text
       type: text
-      description: Leave an empty line between paragraphs. Web addresses become links.
+      description: Use the toolbar for bold, colours, fonts and links.
   - name: consultancies
     label: Consultancies page
     type: object
@@ -511,7 +511,7 @@ content:
     - name: text
       label: Main text
       type: text
-      description: Leave an empty line between paragraphs. Web addresses become links.
+      description: Use the toolbar for bold, colours, fonts and links.
   - name: internships
     label: Internships page
     type: object
@@ -522,7 +522,7 @@ content:
     - name: text
       label: Main text
       type: text
-      description: Leave an empty line between paragraphs. Web addresses become links.
+      description: Use the toolbar for bold, colours, fonts and links.
   - name: post_doctoral_research
     label: Post Doctoral-Research page
     type: object
@@ -533,7 +533,7 @@ content:
     - name: text
       label: Main text
       type: text
-      description: Leave an empty line between paragraphs. Web addresses become links.
+      description: Use the toolbar for bold, colours, fonts and links.
   - name: lab_equipment
     label: Lab Equipment page
     type: object
@@ -544,7 +544,7 @@ content:
     - name: text
       label: Main text
       type: text
-      description: Leave an empty line between paragraphs. Web addresses become links.
+      description: Use the toolbar for bold, colours, fonts and links.
   - name: lab_facilities
     label: Lab Facilities page
     type: object
@@ -555,7 +555,7 @@ content:
     - name: text
       label: Main text
       type: text
-      description: Leave an empty line between paragraphs. Web addresses become links.
+      description: Use the toolbar for bold, colours, fonts and links.
   - name: applications_platforms
     label: Applications/Platforms page
     type: object
@@ -566,7 +566,7 @@ content:
     - name: text
       label: Main text
       type: text
-      description: Leave an empty line between paragraphs. Web addresses become links.
+      description: Use the toolbar for bold, colours, fonts and links.
 - name: site
   label: Contact & social media
   type: file
