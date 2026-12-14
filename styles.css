@@ -60,3 +60,8 @@ body:has(#home) .people.section{padding-bottom:32px}@media(max-width:650px){body
 
 /* Monochrome presentation for team portraits; source photographs stay intact. */
 .people-grid .person-tile img,.student-profile img,.management-photo{filter:grayscale(100%)}
+
+/* Soft sage backgrounds complement the green navigation on the homepage. */
+body:has(#home) .research,body:has(#home) .people,body:has(#home) .tinted{background:#edf3ed}
+body:has(#home) .research-grid article{background:#ffffffbf;border-color:#cdded1}
+body:has(#home) .people-grid .person-tile{background:#d6e5d9}
