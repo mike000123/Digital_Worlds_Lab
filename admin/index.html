@@ -155,7 +155,10 @@ input:focus,textarea:focus,select:focus{outline:2px solid #8fb5a2;border-color:v
     return gh('/repos/' + S.repo).then(function (r) {
       if (r.permissions && !r.permissions.push) throw new Error('This token cannot write to ' + S.repo + '. Give it “Contents: Read and write”.');
       S.branch = r.default_branch;
-      return getFile('.pages.yml');
+      return getFile('.pages.yml').catch(function (e) {
+        if (e.status === 404) { var x = new Error('Connected to ' + S.repo + ', but the file .pages.yml is missing from the repository. Upload .pages.yml (and the content folder) to the repository root.'); x.status = 'nofile'; throw x; }
+        throw e;
+      });
     }).then(function (f) {
       S.config = jsyaml.load(b64decode(f.content));
       try { localStorage.setItem(LS, JSON.stringify({ token: S.token, repo: S.repo })); } catch (e) {}
@@ -173,7 +176,12 @@ input:focus,textarea:focus,select:focus{outline:2px solid #8fb5a2;border-color:v
     if (!/^[^/]+\/[^/]+$/.test(S.repo)) return showLogin('Enter the repository as owner/name.');
     document.getElementById('loginErr').textContent = 'Connecting…';
     connect().catch(function (e) {
-      showLogin(e.status === 401 ? 'The token is not valid.' : e.status === 404 ? 'Repository not found, or the token has no access to it.' : e.message);
+      if (e.status !== 404) return showLogin(e.status === 401 ? 'The token is not valid.' : e.message);
+      gh('/user').then(function (u) {
+        showLogin('This token belongs to GitHub user “' + u.login + '” and has no access to ' + S.repo + '. Create the token while signed in as the repository owner and select this repository.');
+      }).catch(function () {
+        showLogin('The token has no access to ' + S.repo + '. Check that this repository is selected in the token settings.');
+      });
     });
   };
   document.getElementById('logout').onclick = function () {
