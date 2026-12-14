@@ -68,3 +68,6 @@ body:has(#home) .people-grid .person-tile{background:#d6e5d9}
 
 /* Mobile menu: People (submenu only, no page of its own) shows the same + box as the other menu items. */
 @media(max-width:1100px){.nav-group:not(.projects-nav)>.dropdown-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0}.nav-group:not(.projects-nav)>.dropdown-toggle::after{content:"+";flex:none;box-sizing:border-box;width:42px;min-width:42px;align-self:stretch;min-height:52px;display:flex;align-items:center;justify-content:center;border:1px solid #b6d2bd;margin:3px 0;font-size:1.2rem;font-weight:600}}
+
+/* Heading accents coordinate with the green identity. */
+.accent{background:#668f72}
