@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Informational Systems Lab</title>
+<style>
+:root{--green:#365858;--green-d:#294a49;--line:#d8e2df;--bg:#f3f6f5;--ink:#1d2b2b;--muted:#5d6f6d;--red:#b3263b;--ok:#2f7a4f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+button,input,select,textarea{font:inherit}
+a{color:var(--green)}
+.top{background:var(--green-d);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 20px;position:sticky;top:0;z-index:5}
+.top b{font-size:16px}.top .sp{flex:1}
+.top a,.top button.link{color:#e2eee6;background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+nav.side{width:230px;flex:none;background:#fff;border-right:1px solid var(--line);padding:16px 0}
+nav.side button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 22px;cursor:pointer;color:var(--ink)}
+nav.side button:hover{background:#eef4f1}
+nav.side button.on{background:#e2eee6;font-weight:600;border-left:4px solid var(--green);padding-left:18px}
+main{flex:1;padding:24px 32px 120px;max-width:980px}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 22px}
+.field{margin:0 0 18px}
+.field>label,.flabel{display:block;font-weight:600;margin-bottom:6px}
+.hint{color:var(--muted);font-size:13px;margin:4px 0 0}
+input[type=text],input[type=date],input[type=password],select,textarea{width:100%;padding:9px 11px;border:1px solid #b9c9c4;border-radius:6px;background:#fff}
+textarea{min-height:70px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus,select:focus{outline:2px solid #8fb5a2;border-color:var(--green)}
+.check{display:flex;align-items:center;gap:8px;font-weight:600}
+.check input{width:18px;height:18px}
+.btn{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:6px;padding:9px 16px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--green-d)}
+.btn.ghost{background:#fff;color:var(--green)}
+.btn.small{padding:5px 10px;font-size:13px;font-weight:500}
+.btn.danger{border-color:var(--red);color:var(--red);background:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;margin:0 0 10px}
+.card>.head{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;user-select:none}
+.card>.head .t{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card>.head .arrow{width:16px;color:var(--muted)}
+.card>.body{padding:14px 16px 4px;border-top:1px solid var(--line)}
+.card.closed>.body{display:none}
+.group{border:1px solid var(--line);border-radius:8px;padding:14px 16px 2px;background:#fafcfb;margin-bottom:18px}
+.group>.flabel{margin-bottom:12px}
+.strlist .row{display:flex;gap:6px;margin-bottom:6px}
+.strlist .row input{flex:1}
+.img{display:flex;gap:14px;align-items:flex-start}
+.img .pv{width:110px;height:120px;border:1px dashed #b9c9c4;border-radius:6px;background:#f3f6f5 center/cover no-repeat;flex:none;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-align:center}
+.img .pv.contain{background-size:contain}
+.img .ctl{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.img .path{font-size:12px;color:var(--muted);word-break:break-all}
+.bar{position:fixed;left:230px;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 32px;display:flex;gap:14px;align-items:center;z-index:4}
+.bar .msg{flex:1;color:var(--muted)}
+.bar .msg.err{color:var(--red)}.bar .msg.ok{color:var(--ok)}
+.login{max-width:560px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 30px}
+.login h1{margin-bottom:10px}
+.login ol{padding-left:20px;line-height:1.6;color:var(--muted);font-size:14px}
+.err{color:var(--red)}
+.hidden{display:none!important}
+.req{color:var(--red)}
+@media(max-width:760px){.wrap{flex-direction:column}nav.side{width:auto;display:flex;overflow-x:auto;padding:0;border-right:0;border-bottom:1px solid var(--line)}nav.side button{white-space:nowrap;width:auto}nav.side button.on{border-left:0;border-bottom:3px solid var(--green);padding-left:22px}main{padding:18px 16px 120px}.bar{left:0;padding:10px 16px}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="login hidden">
+  <h1>Site admin</h1>
+  <p class="sub">Informational Systems Lab</p>
+  <div class="field"><label for="token">GitHub access token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+  <div id="repoFields" class="hidden">
+    <div class="field"><label for="repo">Repository (owner/name)</label><input id="repo" type="text" placeholder="username/repository"></div>
+  </div>
+  <p><button class="btn" id="loginBtn">Sign in</button> <span id="loginErr" class="err"></span></p>
+  <details>
+    <summary>Where do I get the token?</summary>
+    <p class="hint">The website owner gives you the token. Paste it once; this browser remembers it until you sign out.</p>
+    <p class="hint"><b>For the website owner</b> — create it on GitHub:</p>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Settings → Developer settings → Fine-grained tokens → Generate new token</a>.</li>
+      <li>Name: e.g. “Lab website admin”. Expiration: e.g. 1 year.</li>
+      <li>Repository access: <b>Only select repositories</b> → the website repository.</li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+      <li>Generate, copy the token and send it to the administrator privately.</li>
+    </ol>
+  </details>
+</div>
+
+<!-- EDITOR -->
+<div id="app" class="hidden">
+  <div class="top"><b>Site admin</b><span id="repoName" style="opacity:.75"></span><span class="sp"></span><a id="viewSite" href="../" target="_blank" rel="noopener">View site ↗</a><button class="link" id="logout">Sign out</button></div>
+  <div class="wrap">
+    <nav class="side" id="nav"></nav>
+    <main id="main"></main>
+  </div>
+  <div class="bar"><span class="msg" id="msg">Loading…</span><button class="btn ghost" id="revertBtn" disabled>Discard changes</button><button class="btn" id="saveBtn" disabled>Save</button></div>
+</div>
+
+<script src="js-yaml.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://api.github.com';
+  var LS = 'lab-admin';
+  var S = { token: '', repo: '', branch: '', config: null, section: null, data: null, sha: null, dirty: false, uploads: {} };
+
+  /* ---------------- GitHub ---------------- */
+  function gh(path, opts) {
+    opts = opts || {};
+    var headers = { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + S.token, 'X-GitHub-Api-Version': '2022-11-28' };
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    return fetch(API + path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined, cache: 'no-store' })
+      .then(function (r) {
+        return r.text().then(function (t) {
+          var j = t ? JSON.parse(t) : {};
+          if (!r.ok) { var e = new Error(j.message || ('GitHub error ' + r.status)); e.status = r.status; throw e; }
+          return j;
+        });
+      });
+  }
+  function b64decode(s) { var bin = atob(s.replace(/\n/g, '')); var bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder().decode(bytes); }
+  function b64encodeText(s) { var bytes = new TextEncoder().encode(s), bin = ''; for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); }
+  function enc(p) { return p.split('/').map(encodeURIComponent).join('/'); }
+  function getFile(path) { return gh('/repos/' + S.repo + '/contents/' + enc(path) + '?ref=' + encodeURIComponent(S.branch)); }
+  function putFile(path, b64, sha, message) {
+    var body = { message: message, content: b64, branch: S.branch };
+    if (sha) body.sha = sha;
+    return gh('/repos/' + S.repo + '/contents/' + enc(path), { method: 'PUT', body: body });
+  }
+
+  /* ---------------- login ---------------- */
+  function guessRepo() {
+    var h = location.hostname, m = /^([^.]+)\.github\.io$/i.exec(h);
+    if (!m) return '';
+    var first = location.pathname.split('/').filter(Boolean)[0];
+    return m[1] + '/' + (first && first !== 'admin' ? first : h);
+  }
+  function showLogin(err) {
+    document.getElementById('app').classList.add('hidden');
+    document.getElementById('login').classList.remove('hidden');
+    var g = guessRepo();
+    document.getElementById('repoFields').classList.toggle('hidden', !!g);
+    document.getElementById('repo').value = S.repo || g;
+    document.getElementById('loginErr').textContent = err || '';
+  }
+  function start() {
+    var saved = {}; try { saved = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) {}
+    S.token = saved.token || ''; S.repo = saved.repo || guessRepo();
+    if (!S.token || !S.repo) return showLogin();
+    connect().catch(function (e) { showLogin(e.status === 401 ? 'The token is not valid or has expired.' : e.message); });
+  }
+  function connect() {
+    return gh('/repos/' + S.repo).then(function (r) {
+      if (r.permissions && !r.permissions.push) throw new Error('This token cannot write to ' + S.repo + '. Give it “Contents: Read and write”.');
+      S.branch = r.default_branch;
+      return getFile('.pages.yml');
+    }).then(function (f) {
+      S.config = jsyaml.load(b64decode(f.content));
+      try { localStorage.setItem(LS, JSON.stringify({ token: S.token, repo: S.repo })); } catch (e) {}
+      document.getElementById('login').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      document.getElementById('repoName').textContent = S.repo;
+      buildNav();
+      openSection(S.config.content[0].name);
+    });
+  }
+  document.getElementById('loginBtn').onclick = function () {
+    S.token = document.getElementById('token').value.trim();
+    S.repo = (document.getElementById('repo').value || guessRepo()).trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+    if (!S.token) return showLogin('Paste your token first.');
+    if (!/^[^/]+\/[^/]+$/.test(S.repo)) return showLogin('Enter the repository as owner/name.');
+    document.getElementById('loginErr').textContent = 'Connecting…';
+    connect().catch(function (e) {
+      showLogin(e.status === 401 ? 'The token is not valid.' : e.status === 404 ? 'Repository not found, or the token has no access to it.' : e.message);
+    });
+  };
+  document.getElementById('logout').onclick = function () {
+    if (S.dirty && !confirm('You have unsaved changes. Sign out anyway?')) return;
+    try { localStorage.removeItem(LS); } catch (e) {}
+    S.token = ''; S.dirty = false; showLogin();
+  };
+
+  /* ---------------- sections ---------------- */
+  function buildNav() {
+    var nav = document.getElementById('nav'); nav.innerHTML = '';
+    S.config.content.forEach(function (c) {
+      var b = document.createElement('button'); b.textContent = c.label || c.name; b.dataset.name = c.name;
+      b.onclick = function () { openSection(c.name); };
+      nav.appendChild(b);
+    });
+  }
+  function msg(t, cls) { var m = document.getElementById('msg'); m.textContent = t; m.className = 'msg ' + (cls || ''); }
+  function setDirty(d) {
+    S.dirty = d;
+    document.getElementById('saveBtn').disabled = !d;
+    document.getElementById('revertBtn').disabled = !d;
+    if (d) msg('Unsaved changes');
+  }
+  function openSection(name) {
+    if (S.dirty && !confirm('You have unsaved changes in this section. Leave without saving?')) return;
+    var c = S.config.content.filter(function (x) { return x.name === name; })[0];
+    S.section = c; S.uploads = {};
+    document.querySelectorAll('nav.side button').forEach(function (b) { b.classList.toggle('on', b.dataset.name === name); });
+    var main = document.getElementById('main'); main.innerHTML = '<p class="sub">Loading…</p>';
+    setDirty(false); msg('Loading…');
+    getFile(c.path).then(function (f) {
+      S.sha = f.sha; S.data = JSON.parse(b64decode(f.content));
+      render(); msg('All changes saved', 'ok');
+    }).catch(function (e) { main.innerHTML = '<p class="err">Could not load ' + c.path + ': ' + esc(e.message) + '</p>'; msg(''); });
+  }
+  function render() {
+    var main = document.getElementById('main'); main.innerHTML = '';
+    var h = el('h1', null, S.section.label || S.section.name); main.appendChild(h);
+    main.appendChild(el('p', 'sub', 'Edit the fields and press Save. The website updates 1–2 minutes later.'));
+    S.section.fields.forEach(function (f) { main.appendChild(fieldUI(f, S.data, f.name)); });
+  }
+
+  /* ---------------- form builder ---------------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function changed() { setDirty(true); }
+  function labelOf(f) { return f.label === false ? '' : (f.label || f.name); }
+  function hint(f, box) { if (f.description) box.appendChild(el('p', 'hint', f.description)); }
+  function emptyValue(f) {
+    if (f.list && !f._item) return [];
+    if (f.default !== undefined) return f.default;
+    if (f.type === 'boolean') return false;
+    if (f.type === 'object') { var o = {}; (f.fields || []).forEach(function (s) { o[s.name] = emptyValue(s); }); return o; }
+    return '';
+  }
+
+  function fieldUI(f, obj, key) {
+    if (f.hidden) return el('span');
+    if (obj[key] === undefined) obj[key] = emptyValue(f);
+    if (f.list) return f.type === 'object' ? objectList(f, obj, key) : simpleList(f, obj, key);
+    if (f.type === 'object') {
+      var g = el('div', 'group'); g.appendChild(el('div', 'flabel', labelOf(f))); hint(f, g);
+      if (!obj[key] || typeof obj[key] !== 'object') obj[key] = emptyValue(f);
+      (f.fields || []).forEach(function (s) { g.appendChild(fieldUI(s, obj[key], s.name)); });
+      return g;
+    }
+    var box = el('div', 'field');
+    if (f.type === 'boolean') {
+      var l = el('label', 'check'), cb = el('input'); cb.type = 'checkbox'; cb.checked = !!obj[key];
+      cb.onchange = function () { obj[key] = cb.checked; changed(); };
+      l.appendChild(cb); l.appendChild(document.createTextNode(labelOf(f))); box.appendChild(l); hint(f, box); return box;
+    }
+    var lab = el('label', null, labelOf(f)); if (f.required) { var r = el('span', 'req', ' *'); lab.appendChild(r); } box.appendChild(lab);
+    box.appendChild(input(f, function () { return obj[key]; }, function (v) { obj[key] = v; changed(); }));
+    hint(f, box); return box;
+  }
+
+  function input(f, getV, setV) {
+    var v = getV(), i;
+    if (f.type === 'text' || f.type === 'rich-text') {
+      i = el('textarea'); i.value = v || ''; i.rows = Math.min(14, Math.max(3, Math.ceil(String(v || '').length / 90) + String(v || '').split('\n').length));
+      i.oninput = function () { setV(i.value); };
+    } else if (f.type === 'boolean') {
+      i = el('input'); i.type = 'checkbox'; i.checked = !!v; i.onchange = function () { setV(i.checked); };
+    } else if (f.type === 'select') {
+      i = el('select');
+      var vals = (f.options && f.options.values) || [];
+      vals.forEach(function (o) { var op = el('option'); op.value = typeof o === 'object' ? o.value : o; op.textContent = typeof o === 'object' ? (o.label || o.value) : o; i.appendChild(op); });
+      i.value = v || (vals[0] && (vals[0].value || vals[0])) || '';
+      i.onchange = function () { setV(i.value); };
+    } else if (f.type === 'date') {
+      i = el('input'); i.type = 'date'; i.value = v || ''; i.oninput = function () { setV(i.value); };
+    } else if (f.type === 'image' || f.type === 'file') {
+      return imageInput(f, getV, setV);
+    } else {
+      i = el('input'); i.type = 'text'; i.value = v == null ? '' : v; i.oninput = function () { setV(i.value); };
+    }
+    if (f.required) i.required = true;
+    return i;
+  }
+
+  function mediaFor(f) {
+    var libs = S.config.media; if (!libs) return { input: 'uploads', output: 'uploads' };
+    if (!Array.isArray(libs)) return libs;
+    var want = f.options && f.options.media;
+    return libs.filter(function (m) { return m.name === want; })[0] || libs[0];
+  }
+  function imageInput(f, getV, setV) {
+    var wrap = el('div', 'img'), pv = el('div', 'pv'), ctl = el('div', 'ctl'), path = el('div', 'path');
+    var media = mediaFor(f);
+    if (media.input === 'assets') pv.classList.add('contain');
+    function show() {
+      var v = getV();
+      pv.style.backgroundImage = v ? 'url("' + (S.uploads[v] || ('../' + String(v).replace(/^\/+/, ''))) + '")' : '';
+      pv.textContent = v ? '' : 'No image';
+      path.textContent = v || '';
+    }
+    var file = el('input'); file.type = 'file'; file.accept = 'image/*'; file.className = 'hidden';
+    var up = el('button', 'btn small ghost', 'Upload new image'); up.type = 'button'; up.onclick = function () { file.click(); };
+    var rm = el('button', 'btn small danger', 'Remove'); rm.type = 'button'; rm.onclick = function () { setV(''); show(); };
+    file.onchange = function () {
+      var fl = file.files[0]; if (!fl) return;
+      if (fl.size > 5 * 1024 * 1024) { alert('Please choose an image smaller than 5 MB.'); return; }
+      var name = fl.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-');
+      var dest = media.input.replace(/\/$/, '') + '/' + name;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var dataUrl = rd.result, b64 = dataUrl.split(',')[1];
+        up.disabled = true; up.textContent = 'Uploading…';
+        var attempt = function (target, n) {
+          return putFile(target, b64, null, 'Upload image ' + target).catch(function (e) {
+            if (e.status === 422 && n < 3) { var dot = name.lastIndexOf('.'); return attempt(media.input + '/' + name.slice(0, dot) + '-' + Date.now().toString(36) + name.slice(dot), n + 1); }
+            throw e;
+          }).then(function () { return target; });
+        };
+        attempt(dest, 0).then(function (target) {
+          var out = (media.output || media.input).replace(/\/$/, '') + target.slice(media.input.replace(/\/$/, '').length);
+          S.uploads[out] = dataUrl; setV(out); show(); msg('Image uploaded — press Save to use it.');
+        }).catch(function (e) { alert('Upload failed: ' + e.message); })
+          .then(function () { up.disabled = false; up.textContent = 'Upload new image'; file.value = ''; });
+      };
+      rd.readAsDataURL(fl);
+    };
+    ctl.appendChild(up); ctl.appendChild(rm); ctl.appendChild(path); ctl.appendChild(file);
+    wrap.appendChild(pv); wrap.appendChild(ctl); show();
+    return wrap;
+  }
+
+  function simpleList(f, obj, key) {
+    if (!Array.isArray(obj[key])) obj[key] = [];
+    var box = el('div', 'field strlist'), arr = obj[key];
+    box.appendChild(el('div', 'flabel', labelOf(f))); hint(f, box);
+    var rows = el('div'); box.appendChild(rows);
+    function draw() {
+      rows.innerHTML = '';
+      arr.forEach(function (v, i) {
+        var row = el('div', 'row');
+        var inp = input(Object.assign({}, f, { list: false }), function () { return arr[i]; }, function (nv) { arr[i] = nv; changed(); });
+        row.appendChild(inp);
+        row.appendChild(btn('↑', function () { if (i > 0) { arr.splice(i - 1, 0, arr.splice(i, 1)[0]); changed(); draw(); } }, i === 0));
+        row.appendChild(btn('↓', function () { if (i < arr.length - 1) { arr.splice(i + 1, 0, arr.splice(i, 1)[0]); changed(); draw(); } }, i === arr.length - 1));
+        row.appendChild(btn('✕', function () { arr.splice(i, 1); changed(); draw(); }, false, 'danger'));
+        rows.appendChild(row);
+      });
+    }
+    var add = el('button', 'btn small ghost', '+ Add'); add.type = 'button';
+    add.onclick = function () { arr.push(''); changed(); draw(); var ins = rows.querySelectorAll('input'); if (ins.length) ins[ins.length - 1].focus(); };
+    box.appendChild(add); draw(); return box;
+  }
+
+  function btn(t, fn, disabled, extra) { var b = el('button', 'btn small ghost' + (extra ? ' ' + extra : ''), t); b.type = 'button'; b.disabled = !!disabled; b.onclick = function (e) { e.stopPropagation(); fn(); }; return b; }
+
+  function summary(f, item, i) {
+    var tpl = (f.list && f.list.collapsible && f.list.collapsible.summary) || '';
+    var firstStr = (f.fields || []).filter(function (s) { return !s.type || s.type === 'string' || s.type === 'text'; })[0];
+    var s = tpl ? tpl.replace(/\{index\}/g, i + 1).replace(/\{(?:fields\.)?([a-z0-9_]+)\}/gi, function (m, k) { return item[k] == null ? '' : String(item[k]); })
+                : (firstStr ? item[firstStr.name] : 'Item ' + (i + 1));
+    s = String(s).replace(/\s+/g, ' ').trim();
+    return s.length > 110 ? s.slice(0, 110) + '…' : (s || 'New item');
+  }
+
+  function objectList(f, obj, key) {
+    if (!Array.isArray(obj[key])) obj[key] = [];
+    var arr = obj[key], box = el('div', 'field');
+    box.appendChild(el('div', 'flabel', labelOf(f))); hint(f, box);
+    var list = el('div'); box.appendChild(list);
+    var open = {};
+    function draw() {
+      list.innerHTML = '';
+      arr.forEach(function (item, i) {
+        var card = el('div', 'card' + (open[i] ? '' : ' closed')), head = el('div', 'head'), body = el('div', 'body');
+        var arrow = el('span', 'arrow', open[i] ? '▾' : '▸'), t = el('span', 't', summary(f, item, i));
+        head.appendChild(arrow); head.appendChild(t);
+        head.appendChild(btn('↑', function () { if (i > 0) { arr.splice(i - 1, 0, arr.splice(i, 1)[0]); swap(i, i - 1); changed(); draw(); } }, i === 0));
+        head.appendChild(btn('↓', function () { if (i < arr.length - 1) { arr.splice(i + 1, 0, arr.splice(i, 1)[0]); swap(i, i + 1); changed(); draw(); } }, i === arr.length - 1));
+        head.appendChild(btn('Delete', function () { if (confirm('Delete “' + summary(f, item, i) + '”?')) { arr.splice(i, 1); open = {}; changed(); draw(); } }, false, 'danger'));
+        head.onclick = function () { open[i] = !open[i]; card.classList.toggle('closed', !open[i]); arrow.textContent = open[i] ? '▾' : '▸'; };
+        (f.fields || []).forEach(function (s) { body.appendChild(fieldUI(s, item, s.name)); });
+        body.addEventListener('input', function () { t.textContent = summary(f, item, i); });
+        card.appendChild(head); card.appendChild(body); list.appendChild(card);
+      });
+    }
+    function swap(a, b) { var x = open[a]; open[a] = open[b]; open[b] = x; }
+    var add = el('button', 'btn small ghost', '+ Add ' + (labelOf(f).replace(/s$/, '').toLowerCase() || 'item')); add.type = 'button';
+    add.onclick = function () { var o = {}; (f.fields || []).forEach(function (s) { o[s.name] = emptyValue(s); }); arr.push(o); open[arr.length - 1] = true; changed(); draw(); var cards = list.querySelectorAll('.card'); cards[cards.length - 1].scrollIntoView({ block: 'center' }); };
+    box.appendChild(add); draw(); return box;
+  }
+
+  /* ---------------- save ---------------- */
+  function missingRequired(fields, data, where) {
+    var out = [];
+    (fields || []).forEach(function (f) {
+      var v = data ? data[f.name] : undefined;
+      if (f.type === 'object') {
+        var items = f.list ? (Array.isArray(v) ? v : []) : [v];
+        items.forEach(function (it, i) { out = out.concat(missingRequired(f.fields, it, (f.label || f.name) + (f.list ? ' #' + (i + 1) : '') + ' → ')); });
+      } else if (f.required && (v == null || String(v).trim() === '')) out.push(where + (f.label || f.name));
+    });
+    return out;
+  }
+  document.getElementById('saveBtn').onclick = function () {
+    var miss = missingRequired(S.section.fields, S.data, '');
+    if (miss.length) { msg('Please fill in: ' + miss.slice(0, 3).join(', '), 'err'); return; }
+    var b = this; b.disabled = true; msg('Saving…');
+    var text = JSON.stringify(S.data, null, 2) + '\n';
+    putFile(S.section.path, b64encodeText(text), S.sha, 'Update ' + (S.section.label || S.section.name) + ' (admin)').then(function (r) {
+      S.sha = r.content.sha; setDirty(false);
+      msg('Saved ✓ The website will show the change in 1–2 minutes.', 'ok');
+    }).catch(function (e) {
+      b.disabled = false;
+      msg(e.status === 409 ? 'Someone else changed this section meanwhile. Copy your text, reload the page and try again.' : 'Could not save: ' + e.message, 'err');
+    });
+  };
+  document.getElementById('revertBtn').onclick = function () {
+    if (!confirm('Discard your unsaved changes?')) return;
+    S.dirty = false; openSection(S.section.name);
+  };
+  window.addEventListener('beforeunload', function (e) { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  start();
+})();
+</script>
+</body>
+</html>
