@@ -7,6 +7,22 @@
   var FILES = ['site', 'home', 'research', 'people', 'projects', 'publications', 'news', 'pages'];
   var C = {};
 
+  // Preview mode (used by the /admin page): unsaved changes are passed in through sessionStorage.
+  var PREVIEW = null;
+  if (/[?&]preview=1/.test(location.search)) {
+    try { PREVIEW = JSON.parse(sessionStorage.getItem('cms-preview') || 'null'); } catch (e) {}
+    PREVIEW = PREVIEW || { files: {}, images: {} };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href');
+      if (/^(https?:|mailto:|#)/i.test(h)) return;
+      e.preventDefault();
+      var parts = h.split('#');
+      location.href = (parts[0] || location.pathname.split('/').pop()) + '?preview=1' + (parts[1] ? '#' + parts[1] : '');
+    });
+  }
+
   /* ---------- helpers ---------- */
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -24,7 +40,7 @@
       .map(function (p) { return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + inline(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
   }
   // Image paths saved as "/uploads/x.jpg" also work when the site lives in a sub-folder.
-  function src(p) { return esc(String(p || '').replace(/^\/+/, '')); }
+  function src(p) { if (PREVIEW && PREVIEW.images && PREVIEW.images[p]) return PREVIEW.images[p]; return esc(String(p || '').replace(/^\/+/, '')); }
   function slug(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function link(url, label, cls) {
     if (!url) return '';
@@ -197,6 +213,7 @@
   setTimeout(finish, 2500);
 
   Promise.all(FILES.map(function (f) {
+    if (PREVIEW && PREVIEW.files && PREVIEW.files[f]) { C[f] = PREVIEW.files[f]; return Promise.resolve(); }
     return fetch('content/' + f + '.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error(f + '.json ' + r.status);
       return r.json();
